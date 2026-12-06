@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>منصة الأستاذ عبدالله رزق عنتر | المسابقات القرآنية والأنشطة التفاعلية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              cairo: ['Cairo', 'sans-serif'],
+              tajawal: ['Tajawal', 'sans-serif'],
+              amiri: ['Amiri', 'serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary-color: #78350f;
+      --secondary-color: #064e3b;
+      --accent-color: #d97706;
+      --surface-bg: #f5efe6;
+      --active-font: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    body {
+      font-family: var(--active-font);
+      background-color: var(--surface-bg);
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.theme-wood {
+      --primary-color: #78350f;
+      --secondary-color: #064e3b;
+      --accent-color: #d97706;
+      --surface-bg: #f5efe6;
+    }
+
+    body.theme-emerald {
+      --primary-color: #065f46;
+      --secondary-color: #78350f;
+      --accent-color: #f59e0b;
+      --surface-bg: #eef7f3;
+    }
+
+    body.theme-smartboard {
+      --primary-color: #0f766e;
+      --secondary-color: #4c1d95;
+      --accent-color: #eab308;
+      --surface-bg: #f1f5f9;
+    }
+
+    .themed-header {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 55%, #451a03 100%);
+      border-bottom: 4px solid var(--accent-color);
+    }
+
+    .themed-primary-btn {
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .themed-primary-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .wood-frame {
+      background: linear-gradient(145deg, #fffdf9, #f7efe2);
+      border: 2px solid #d6b88c;
+      box-shadow: 0 8px 24px rgba(92, 45, 22, 0.08);
+    }
+
+    .quran-font {
+      font-family: 'Amiri', serif;
+      line-height: 2.15;
+    }
+
+    .calm-portrait {
+      filter: saturate(0.78) contrast(0.96) brightness(1.02);
+    }
+
+    /* أشكال زخرفية متحركة على الواجهة */
+    .bg-shapes-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .geo-shape {
+      position: absolute;
+      opacity: 0.14;
+      animation: floatShape 8s ease-in-out infinite;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    /* شخصيات أطفال متحركة لجذب الانتباه */
+    .kid-character {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .kid-wave {
+      animation: kidWave 2.1s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .kid-hop {
+      animation: kidHop 1.7s ease-in-out infinite;
+    }
+
+    .kid-cheer {
+      animation: kidCheer 0.55s ease-in-out 4;
+    }
+
+    @keyframes kidWave {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(6deg) translateY(-5px); }
+    }
+
+    @keyframes kidHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.04); }
+    }
+
+    @keyframes kidCheer {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12) rotate(-8deg); }
+      75% { transform: scale(1.12) rotate(8deg); }
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 265px;
+      height: 265px;
+      margin: 0 auto;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #d97706;
+      z-index: 10;
+    }
+
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid #451a03;
+      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.22);
+      transition: transform 3.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    .wheel-center-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #451a03;
+      color: #fbbf24;
+      border: 3px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      z-index: 5;
+    }
+
+    .board-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #fffdf9;
+      background-image: radial-gradient(#d6c7b2 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 3px solid #92400e;
+    }
+
+    #whiteboard-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      z-index: 3;
+    }
+
+    .spotlight-dot {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, rgba(251, 191, 36, 0.08) 65%, transparent 100%);
+      border: 2px dashed rgba(217, 119, 6, 0.85);
+      z-index: 4;
+      display: none;
+    }
+
+    .shape-round { border-radius: 24px; border-width: 2px; border-style: solid; }
+    .shape-dashed { border-radius: 32px; border-width: 2px; border-style: dashed; }
+    .shape-double { border-radius: 16px; border-width: 3px; border-style: double; }
+
+    .celebration-pop { animation: popScale 0.4s ease; }
+    @keyframes popScale {
+      0% { transform: scale(0.94); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col theme-wood">
+
+  <!-- أشكال زخرفية متحركة على الواجهة -->
+  <div class="bg-shapes-layer" aria-hidden="true">
+    <div class="geo-shape w-28 h-28 rounded-3xl bg-amber-400" style="top: 10%; right: 6%; animation-delay: 0s;"></div>
+    <div class="geo-shape w-36 h-36 rounded-full bg-emerald-500" style="top: 38%; left: 5%; animation-delay: 1.5s;"></div>
+    <div class="geo-shape w-24 h-24 rounded-2xl bg-purple-500 rotate-12" style="bottom: 14%; right: 12%; animation-delay: 2.8s;"></div>
+    <div class="geo-shape w-20 h-20 rounded-full bg-rose-400" style="bottom: 24%; left: 16%; animation-delay: 4s;"></div>
+  </div>
+
+  <!-- الهيدر والمشاركة ولوحة المسؤول -->
+  <header class="relative z-10 themed-header text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400 text-amber-950 font-black text-2xl flex items-center justify-center shadow">
+          📖
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black leading-tight">
+            منصة الأستاذ عبدالله رزق عنتر
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-100">
+            للمسابقات القرآنية • الأنشطة التفاعلية للأطفال • بنك الأسئلة • السبورة
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="door-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-900/90 text-emerald-100 border border-emerald-500/40">
+          <span id="door-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="door-status-text">الباب مفتوح</span>
+        </span>
+
+        <button id="share-site-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-amber-950 transition shadow cursor-pointer">
+          📤 مشاركة
+        </button>
+
+        <button id="sound-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-black/25 hover:bg-black/35 text-white border border-white/20 transition cursor-pointer">
+          🔊 الصوت مفعل
+        </button>
+
+        <button id="open-admin-modal-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-black/30 hover:bg-black/45 text-amber-300 border border-amber-300/40 transition cursor-pointer">
+          🛡️ لوحة المسؤول والبنك
+        </button>
+      </div>
+    </div>
+
+    <div id="share-bar" class="hidden max-w-6xl mx-auto px-4 pb-3 flex flex-wrap items-center gap-2">
+      <input id="share-link-box" type="text" readonly class="flex-1 min-w-[220px] px-3 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-bold outline-none" />
+      <span id="share-toast" class="text-xs font-extrabold text-amber-200"></span>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <div id="closed-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-900 rounded-3xl p-5 text-center space-y-1">
+      <p class="font-black text-base">باب المسابقة مغلق حالياً بواسطة المسؤول</p>
+      <p class="text-xs text-rose-700">يمكنك الدخول كمسؤول لفتح باب المسابقة أو إدارة الأسئلة والأنشطة.</p>
+    </div>
+
+    <!-- شريط الأطفال المتحركين + القوالب الصوتية + المؤقت المخصص + الألوان والأشكال والخط -->
+    <section class="wood-frame rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-800/15 pb-3">
+        <div class="flex items-center gap-4">
+          <div id="kid-1" class="kid-character kid-wave">
+            <span class="text-3xl">🧒🏻</span>
+            <span class="text-[11px] font-black text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full">أهلاً!</span>
+          </div>
+          <div id="kid-2" class="kid-character kid-hop">
+            <span class="text-3xl">👧🏼</span>
+            <span class="text-[11px] font-black text-purple-900 bg-purple-100 px-2 py-0.5 rounded-full">هيا نلعب!</span>
+          </div>
+          <div id="kid-3" class="kid-character kid-wave">
+            <span class="text-3xl">👦🏽</span>
+            <span class="text-[11px] font-black text-amber-950 bg-amber-100 px-2 py-0.5 rounded-full">أنتبه!</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-amber-950">🎵 قوالب صوتية:</span>
+          <button type="button" data-sound-preset="cheer" class="sound-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 cursor-pointer">👏 تشجيع</button>
+          <button type="button" data-sound-preset="bell" class="sound-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 cursor-pointer">🔔 تنبيه</button>
+          <button type="button" data-sound-preset="fanfare" class="sound-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 hover:bg-purple-200 text-purple-950 cursor-pointer">🎺 احتفال</button>
+          <button type="button" id="speak-current-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">🗣️ نطق السؤال</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
+        <div>
+          <label for="custom-timer-input" class="block text-xs font-extrabold text-amber-950 mb-1">⏱️ مدة المؤقت (ث)</label>
+          <input id="custom-timer-input" type="number" min="1" max="3600" value="45" class="w-full px-3 py-2 rounded-xl border border-amber-800/30 bg-white text-xs font-black text-center" />
+        </div>
+
+        <div>
+          <label for="template-select" class="block text-xs font-extrabold text-amber-950 mb-1">🎨 القالب</label>
+          <select id="template-select" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-bold">
+            <option value="wood">الخشب والزمرد</option>
+            <option value="emerald">المصحف الزمردي</option>
+            <option value="smartboard">السبورة الذكية</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="primary-color-picker" class="block text-xs font-extrabold text-amber-950 mb-1">🖌️ اللون الأساسي</label>
+          <input id="primary-color-picker" type="color" value="#78350f" class="w-full h-9 rounded-xl border border-amber-800/25 bg-white cursor-pointer" />
+        </div>
+
+        <div>
+          <label for="accent-color-picker" class="block text-xs font-extrabold text-amber-950 mb-1">✨ لون التمييز</label>
+          <input id="accent-color-picker" type="color" value="#d97706" class="w-full h-9 rounded-xl border border-amber-800/25 bg-white cursor-pointer" />
+        </div>
+
+        <div>
+          <label for="auto-style-mode" class="block text-xs font-extrabold text-amber-950 mb-1">🌈 ألوان تلقائية</label>
+          <select id="auto-style-mode" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-bold">
+            <option value="category">حسب القسم</option>
+            <option value="gradient">تدرج حسب الترتيب</option>
+            <option value="playful">ألوان أطفال مرحة</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="card-shape-mode" class="block text-xs font-extrabold text-amber-950 mb-1">🔷 شكل البطاقة</label>
+          <select id="card-shape-mode" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-bold">
+            <option value="round">دائرية الحواف</option>
+            <option value="dashed">متقطعة الإطار</option>
+            <option value="double">إطار مزدوج</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="font-style-select" class="block text-xs font-extrabold text-amber-950 mb-1">🔤 الخط</label>
+          <select id="font-style-select" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-bold">
+            <option value="'Cairo', 'Tajawal', sans-serif">القاهرة (Cairo)</option>
+            <option value="'Tajawal', 'Cairo', sans-serif">تجوال (Tajawal)</option>
+            <option value="'Amiri', serif">أميري (Amiri)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- بوابة الدخول المستقل للمتسابق -->
+    <section id="auth-card" class="wood-frame rounded-3xl p-6 sm:p-8">
+      <div class="max-w-2xl mx-auto space-y-5">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-950/5 border border-amber-800/20 rounded-2xl p-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-amber-400 text-3xl flex items-center justify-center shadow-sm">
+              🕌
+            </div>
+            <div>
+              <p class="text-sm font-black text-amber-950">مصحف النور والأنشطة التفاعلية</p>
+              <p class="text-xs text-slate-600">دخول مستقل لكل متسابق باسمه وصورته وبنفس الكود</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-white border border-amber-400/70 rounded-xl px-3 py-2">
+            <img id="contestant-preview-photo" src="" alt="صورة المتسابق" class="hidden calm-portrait w-12 h-12 rounded-full object-cover border-2 border-emerald-700" />
+            <div id="contestant-preview-placeholder" class="w-12 h-12 rounded-full bg-emerald-900 text-amber-300 flex items-center justify-center font-black text-sm border-2 border-amber-400">
+              👤
+            </div>
+            <div class="space-y-1">
+              <p class="text-[11px] font-extrabold text-amber-950">صورة المتسابق</p>
+              <label class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 cursor-pointer">
+                📷 اختر صورتك
+                <input id="contestant-photo-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-black text-amber-950">الدخول إلى المسابقة والأنشطة</h2>
+          <p class="text-xs text-slate-600">كود الدخول الافتراضي: <strong class="text-emerald-900">ABD2026</strong></p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="player-name" class="block text-sm font-bold text-slate-800 mb-1.5">اسم المتسابق</label>
+            <input id="player-name" type="text" placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-2xl border border-amber-800/30 bg-white outline-none" />
+          </div>
+
+          <div>
+            <label for="access-code" class="block text-sm font-bold text-slate-800 mb-1.5">كود الدخول المشترك</label>
+            <input id="access-code" type="text" placeholder="ABD2026" class="w-full px-4 py-3 rounded-2xl border border-amber-800/30 bg-white outline-none uppercase" />
+          </div>
+
+          <p id="auth-error" class="hidden text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5"></p>
+
+          <button id="enter-btn" type="button" class="w-full py-3.5 rounded-2xl themed-primary-btn font-extrabold text-base transition shadow-md cursor-pointer">
+            دخول المسابقة الآن
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- منطقة المسابقة والأنشطة -->
+    <section id="contest-area" class="hidden space-y-6">
+      <div class="wood-frame rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img id="active-player-photo" src="" alt="صورة المتسابق" class="hidden calm-portrait w-12 h-12 rounded-full object-cover border-2 border-amber-500 shadow" />
+          <div id="active-player-fallback-avatar" class="w-12 h-12 rounded-full bg-emerald-900 text-amber-300 flex items-center justify-center font-black text-lg border-2 border-amber-400">
+            🌟
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-bold">متسابق مستقل</p>
+            <h3 id="active-player-label" class="text-xl font-black text-amber-950">متسابق</h3>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-mode="classic" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-900 text-white cursor-pointer">📝 متتابعة (<span id="q-count-tab">0</span>)</button>
+          <button type="button" data-mode="tiles" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">🔲 مربعات</button>
+          <button type="button" data-mode="numbers" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">🔢 أرقام حرّة</button>
+          <button type="button" data-mode="million" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">💰 سلم التدرج</button>
+          <button type="button" data-mode="wheel" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">🎡 العجلة</button>
+          <button type="button" data-mode="builder" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">🛠️ صانع الأشكال</button>
+          <button type="button" data-mode="board" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">✏️ السبورة</button>
+          <button type="button" data-mode="podium" class="mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer">🏆 التتويج</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="team-a-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-black bg-emerald-100 text-emerald-950 border border-emerald-400 cursor-pointer">
+            فريق أ: <span id="team-a-score">0</span>
+          </button>
+          <button id="team-b-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-black bg-amber-100 text-amber-950 border border-amber-400 cursor-pointer">
+            فريق ب: <span id="team-b-score">0</span>
+          </button>
+          <div class="text-center bg-emerald-50 border border-emerald-300 rounded-2xl px-3 py-1.5">
+            <span class="block text-[10px] font-bold text-emerald-900">الوقت</span>
+            <span id="timer-value" class="text-base font-black text-emerald-700">45s</span>
+          </div>
+          <div class="text-center bg-amber-100/80 border border-amber-400 rounded-2xl px-3.5 py-1.5">
+            <span class="block text-[10px] font-bold text-amber-900">النقاط</span>
+            <span id="score-value" class="text-lg font-black text-amber-800">0</span>
+          </div>
+          <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-slate-200 text-slate-800 cursor-pointer">خروج</button>
+        </div>
+      </div>
+
+      <!-- أداة الصانع الحر -->
+      <div id="custom-shape-builder" class="hidden wood-frame rounded-3xl p-6 space-y-4">
+        <h4 class="text-lg font-black text-amber-950">🛠️ أداة صانع الأشكال واللوحات الحرة</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">شكل الخانة</label>
+            <select id="builder-shape-type" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-bold">
+              <option value="square">مربع</option>
+              <option value="pill">بطاقة أفقية</option>
+              <option value="circle">دائرة</option>
+              <option value="diamond">معين مائل</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">عدد الخانات (1-30)</label>
+            <input id="builder-item-count" type="number" min="1" max="30" value="7" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-black text-center" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">عدد الأعمدة (1-7)</label>
+            <input id="builder-cols-count" type="number" min="1" max="7" value="4" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-black text-center" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">لون التعبئة</label>
+            <input id="builder-fill-color" type="color" value="#065f46" class="w-full h-9 rounded-xl border border-amber-800/25 bg-white cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">لون الإطار</label>
+            <input id="builder-border-color" type="color" value="#d97706" class="w-full h-9 rounded-xl border border-amber-800/25 bg-white cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">عناوين الخانات (مفصولة بفاصلة)</label>
+            <input id="builder-labels-input" type="text" placeholder="1 ، 2 ، 3 ، 4 ، 5 ، 6 ، 7" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-800/25 bg-white text-xs font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">نقاط كل ضغطة</label>
+            <input id="builder-points-per-click" type="number" value="10" class="w-full px-3 py-2 rounded-xl border border-amber-800/25 bg-white text-xs font-black text-center" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="build-custom-shape-btn" type="button" class="px-5 py-2.5 rounded-xl themed-primary-btn font-extrabold text-xs cursor-pointer">✨ توليد الشكل</button>
+          <button id="shuffle-custom-shape-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-400 font-extrabold text-xs cursor-pointer">🔀 خلط الترتيب</button>
+          <button id="reset-custom-shape-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 font-extrabold text-xs cursor-pointer">إعادة تعيين</button>
+        </div>
+
+        <div id="custom-shape-canvas" class="pt-2"></div>
+      </div>
+
+      <!-- المربعات -->
+      <div id="tiles-board" class="hidden wood-frame rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="text-lg font-black text-amber-950">🔲 سبورة المربعات التفاعلية</h4>
+          <button id="reset-tiles-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-400 cursor-pointer">إعادة ضبط</button>
+        </div>
+        <div id="tiles-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- لوحة الأرقام الحرّة (يختار المستخدم أي عدد أو أرقام يريدها) -->
+      <div id="numbers-board" class="hidden wood-frame rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="text-lg font-black text-amber-950">🔢 لوحة الأرقام الحرّة (اختر أي عدد أو أرقام)</h4>
+            <p class="text-xs text-slate-600">اكتب عدداً (مثلاً 12) أو أرقاماً مفصولة بفاصلة (مثل: 1، 4، 9، 15، 20)</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input id="custom-numbers-input" type="text" value="1، 2، 3، 4، 5، 6، 7، 8، 9، 10" class="w-60 px-3 py-2 rounded-xl border border-amber-800/30 bg-white text-xs font-bold outline-none" />
+            <button id="build-custom-numbers-btn" type="button" class="px-4 py-2 rounded-xl themed-primary-btn text-xs font-extrabold cursor-pointer">توليد الأرقام</button>
+          </div>
+        </div>
+        <div id="free-numbers-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3"></div>
+      </div>
+
+      <!-- سلم التدرج المرن لأي عدد من الأسئلة -->
+      <div id="million-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div id="million-card" class="lg:col-span-2 shape-round p-6 space-y-4 bg-white">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span id="m-cat-tag" class="px-3 py-1 rounded-full"></span>
+            <span id="m-progress-tag" class="text-slate-600"></span>
+          </div>
+          <h3 id="m-question-txt" class="quran-font text-2xl font-bold text-slate-900"></h3>
+          <div id="m-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <p id="m-feedback" class="hidden text-sm font-extrabold rounded-2xl px-4 py-3"></p>
+          <div class="flex justify-end">
+            <button id="m-next-btn" type="button" class="px-5 py-2.5 rounded-xl themed-primary-btn text-xs font-extrabold cursor-pointer">السؤال التالي ←</button>
+          </div>
+        </div>
+        <div class="wood-frame rounded-3xl p-4 space-y-2">
+          <h4 class="text-sm font-black text-amber-950 border-b border-amber-800/15 pb-2">سلم النقاط المرن</h4>
+          <div id="prize-ladder-box" class="space-y-1.5 text-xs font-extrabold max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- العجلة -->
+      <div id="wheel-board" class="hidden wood-frame rounded-3xl p-6 space-y-5 text-center">
+        <h4 class="text-lg font-black text-amber-950">🎡 عجلة المسابقات التفاعلية</h4>
+        <div class="wheel-wrapper">
+          <div class="wheel-pointer"></div>
+          <div id="wheel-disc" class="wheel-disc"></div>
+          <div class="wheel-center-cap">نور</div>
+        </div>
+        <div id="wheel-result-banner" class="hidden max-w-lg mx-auto bg-amber-100 border border-amber-400 text-amber-950 rounded-2xl px-4 py-3 text-sm font-extrabold"></div>
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+          <button id="spin-wheel-btn" type="button" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-black text-sm cursor-pointer">🎡 أدر العجلة الآن</button>
+          <button id="open-wheel-question-btn" type="button" class="hidden px-5 py-3 rounded-2xl themed-primary-btn font-extrabold text-sm cursor-pointer">فتح السؤال المختار ←</button>
+        </div>
+      </div>
+
+      <!-- السبورة -->
+      <div id="whiteboard-section" class="hidden wood-frame rounded-3xl p-6 space-y-4">
+        <h4 class="text-lg font-black text-amber-950">✏️ السبورة التفاعلية</h4>
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/85 border border-amber-800/20 rounded-2xl p-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-tool="pen" data-pen="#065f46" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-400 cursor-pointer">قلم زمردي</button>
+            <button type="button" data-tool="pen" data-pen="#92400e" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-400 cursor-pointer">قلم خشبي</button>
+            <button type="button" data-tool="marker" data-pen="#f59e0b" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-yellow-100 text-yellow-900 border border-yellow-400 cursor-pointer">تظليل</button>
+            <button type="button" data-tool="rect" data-pen="#065f46" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800 cursor-pointer">⬜ مستطيل</button>
+            <button type="button" data-tool="circle" data-pen="#92400e" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800 cursor-pointer">⭕ دائرة</button>
+            <button type="button" data-tool="spotlight" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-950 border border-amber-300 cursor-pointer">🔦 مؤشر</button>
+            <button type="button" data-tool="eraser" class="board-tool-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 cursor-pointer">ممحاة</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <input id="board-text-input" type="text" placeholder="اكتب نصاً..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs outline-none" />
+            <button type="button" id="add-board-text-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-800 text-white cursor-pointer">إضافة نص</button>
+            <button type="button" id="undo-board-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-400 cursor-pointer">↩️ تراجع</button>
+            <button type="button" id="redo-board-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-400 cursor-pointer">↪️ إعادة</button>
+            <button type="button" id="clear-board-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer">مسح</button>
+          </div>
+        </div>
+
+        <div class="board-stage">
+          <canvas id="whiteboard-canvas" width="900" height="400"></canvas>
+          <div id="spotlight-dot" class="spotlight-dot"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال المتتابع -->
+      <div id="question-card" class="wood-frame rounded-3xl p-6 space-y-5">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+          <span id="question-counter">السؤال 1</span>
+          <span id="question-category" class="px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 font-extrabold">تجويد</span>
+        </div>
+        <h4 id="question-text" class="quran-font text-2xl sm:text-3xl font-bold text-amber-950"></h4>
+        <div id="options-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <p id="feedback-msg" class="hidden text-sm font-extrabold rounded-2xl px-4 py-3"></p>
+        <div class="flex justify-end pt-2">
+          <button id="next-btn" type="button" class="px-6 py-3 rounded-2xl themed-primary-btn font-extrabold text-sm cursor-pointer">السؤال التالي ←</button>
+        </div>
+      </div>
+
+      <!-- التتويج والعرض التتابعي -->
+      <div id="podium-section" class="hidden wood-frame rounded-3xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-800/15 pb-4">
+          <h4 class="text-xl font-black text-amber-950">🏆 منصة التتويج والترتيب</h4>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="text-xs font-extrabold text-amber-950">مدة كل مركز (ثواني):</label>
+            <input id="podium-step-seconds" type="number" min="1" max="30" value="3" class="w-16 px-2.5 py-1.5 rounded-xl border border-amber-800/30 bg-white text-xs font-black text-center" />
+            <button id="start-sequence-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-amber-950 cursor-pointer">▶️ عرض المراكز تباعاً</button>
+            <button id="stop-sequence-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 cursor-pointer">⏹️ إيقاف</button>
+          </div>
+        </div>
+
+        <div id="sequence-spotlight-card" class="celebration-pop bg-gradient-to-l from-emerald-950 via-emerald-900 to-amber-950 text-white rounded-3xl p-6 text-center space-y-3 border-4 border-amber-400">
+          <div class="inline-block px-4 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-black">👏✨ تصفيق حار للأبطال ✨👏</div>
+          <div id="spotlight-rank-label" class="text-2xl font-black text-amber-300">جاهز لعرض المراكز</div>
+          <div class="flex flex-col items-center justify-center gap-2">
+            <img id="spotlight-winner-photo" src="" alt="صورة الفائز" class="hidden calm-portrait w-24 h-24 rounded-full object-cover border-4 border-amber-300" />
+            <div id="spotlight-winner-avatar" class="w-24 h-24 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center text-3xl font-black border-4 border-white">🏅</div>
+            <h5 id="spotlight-winner-name" class="text-2xl font-black">اضغط «عرض المراكز تباعاً»</h5>
+            <p id="spotlight-winner-score" class="text-sm font-bold text-amber-200"></p>
+          </div>
+        </div>
+
+        <div id="podium-leaderboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- لوحة المسؤول والبنك والتوليد -->
+    <section id="admin-panel" class="hidden wood-frame rounded-3xl p-6 space-y-6 border-2 border-amber-800/30">
+      <div class="flex items-center justify-between border-b border-amber-800/15 pb-3">
+        <h3 class="text-xl font-black text-amber-950">🛡️ لوحة تحكم المسؤول وبنك الأسئلة</h3>
+        <div class="flex items-center gap-2">
+          <button id="toggle-door-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold themed-primary-btn cursor-pointer">إغلاق باب المسابقة</button>
+          <button id="close-admin-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 cursor-pointer">إغلاق اللوحة</button>
+        </div>
+      </div>
+
+      <div id="admin-login-box" class="max-w-md mx-auto space-y-3 py-3">
+        <input id="admin-code-input" type="password" placeholder="كود المسؤول (ADMIN2026)" class="w-full px-4 py-3 rounded-2xl border border-amber-800/30 bg-white outline-none" />
+        <p id="admin-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+        <button id="admin-login-btn" type="button" class="w-full py-3 rounded-2xl themed-primary-btn font-extrabold text-sm cursor-pointer">دخول لوحة المسؤول</button>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="bg-white/90 rounded-2xl border border-amber-800/20 p-4 space-y-3">
+          <h4 class="font-black text-sm text-amber-950">🔐 تغيير الأكواد</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="new-admin-code-input" type="text" placeholder="كود المسؤول الجديد" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm uppercase" />
+            <input id="new-contestant-code-input" type="text" placeholder="كود المتسابق الجديد" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm uppercase" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="codes-updated-msg" class="text-xs font-bold text-emerald-800"></span>
+            <button id="save-codes-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 text-amber-950 font-extrabold text-xs cursor-pointer">حفظ الأكواد</button>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/80 rounded-2xl border border-emerald-300 p-4 space-y-3">
+          <h4 class="font-black text-sm text-emerald-950">🌐 التعميم وتوليد أي كمية أسئلة وتوليد الألعاب من النص</h4>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="generalize-all-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">🌐 تعميم كل الأسئلة</button>
+            <button id="split-50-50-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 text-amber-950 text-xs font-extrabold cursor-pointer">⚖️ توزيع تلقائي (نصف/نصف)</button>
+            <input id="smart-gen-count" type="number" min="1" max="500" value="30" class="w-24 px-3 py-2 rounded-xl border border-emerald-400 bg-white text-xs font-black text-center" />
+            <button id="gen-custom-count-btn" type="button" class="px-3.5 py-2 rounded-xl bg-purple-900 text-white text-xs font-extrabold cursor-pointer">✨ توليد العدد بالذكاء</button>
+          </div>
+
+          <textarea id="lesson-text-input" rows="2" placeholder="اكتب نص درس أو جملة لتوليد أسئلة تلقائية منها..." class="w-full p-2.5 rounded-xl border border-emerald-300 bg-white text-xs outline-none"></textarea>
+          <button id="generate-from-text-btn" type="button" class="px-4 py-2 rounded-xl themed-primary-btn text-xs font-extrabold cursor-pointer">🎮 توليد أسئلة من النص</button>
+
+          <textarea id="bulk-lines-input" rows="3" placeholder="استيراد جماعي: السؤال | خيار1 | خيار2 | خيار3 | خيار4 | رقم_الصح(0-3) | القسم | الوجهة(all/wheel/million)" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs outline-none"></textarea>
+          <button id="import-bulk-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">📥 استيراد الأسئلة</button>
+
+          <p id="admin-action-msg" class="text-xs font-extrabold text-emerald-900"></p>
+        </div>
+
+        <div class="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 space-y-3">
+          <h4 class="font-black text-sm text-amber-950">🎡 فقرات العجلة</h4>
+          <div class="flex gap-2">
+            <input id="new-wheel-slice" type="text" placeholder="فقرة جديدة للعجلة" class="flex-1 px-3.5 py-2 rounded-xl border border-amber-400 bg-white text-sm outline-none" />
+            <button id="add-wheel-slice-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 text-amber-950 font-extrabold text-xs cursor-pointer">إضافة</button>
+          </div>
+          <div id="admin-wheel-slices" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-black text-sm text-slate-900">📋 الأسئلة (<span id="admin-q-count">0</span>)</h4>
+            <button id="reset-default-q-btn" type="button" class="text-xs font-bold text-amber-800 hover:underline cursor-pointer">استعادة الافتراضية</button>
+          </div>
+          <div id="admin-questions-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-black text-sm text-slate-900">🏆 سجل النتائج</h4>
+            <button id="clear-results-btn" type="button" class="text-xs font-bold text-rose-700 hover:underline cursor-pointer">مسح السجل</button>
+          </div>
+          <div id="results-list" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 bg-white/95 border-t border-amber-800/20 py-4 text-center text-xs text-slate-600">
+    منصة الأستاذ عبدالله رزق عنتر للمسابقات القرآنية والأنشطة التفاعلية
+  </footer>
+
+  <script>
+    (function () {
+      const SHARE_URL = 'https://abdallaanter2023-bit.github.io/quran-contest/';
+      const KEYS = {
+        questions: 'abdalla_mega_q_v1',
+        results: 'abdalla_mega_res_v1',
+        doorOpen: 'abdalla_mega_door_v1',
+        wheelSlices: 'abdalla_mega_wheel_v1',
+        playerPhoto: 'abdalla_mega_photo_v1',
+        playerCode: 'abdalla_mega_pcode_v1',
+        adminCode: 'abdalla_mega_acode_v1'
+      };
+
+      const DEFAULT_QUESTIONS = [
+        { id: 'q1', category: 'تجويد', target: 'all', text: 'أكمل قوله تعالى: ﴿ وَرَتِّلِ الْقُرْآنَ ... ﴾', options: ['تَرْتِيلًا', 'تَبْدِيلًا', 'تَفْصِيلًا', 'تَكْبِيلًا'], correctIndex: 0 },
+        { id: 'q2', category: 'تجويد', target: 'all', text: 'ما حكم النون الساكنة والتنوين إذا جاء بعدهما حرف من حروف (يرملون) مع مراعاة التفصيل؟', options: ['الإظهار الحلقي', 'الإدغام', 'الإقلاب', 'الإخفاء الحقيقي'], correctIndex: 1 },
+        { id: 'q3', category: 'علوم القرآن', target: 'all', text: 'ما السورة التي تُعرف بـ (سنام القرآن)؟', options: ['سورة يس', 'سورة البقرة', 'سورة الملك', 'سورة الكهف'], correctIndex: 1 },
+        { id: 'q4', category: 'آيات وسور', target: 'all', text: 'في أي سورة وردت آية الكرسي؟', options: ['سورة آل عمران', 'سورة البقرة', 'سورة النساء', 'سورة المائدة'], correctIndex: 1 },
+        { id: 'q5', category: 'تجويد', target: 'all', text: 'كم عدد حروف الإظهار الحلقي في علم التجويد؟', options: ['أربعة أحرف', 'ستة أحرف', 'ثمانية أحرف', 'عشرة أحرف'], correctIndex: 1 },
+        { id: 'q6', category: 'نشاط الأطفال', target: 'all', text: 'كم عدد السماوات السبع المذكورة في القرآن الكريم؟', options: ['سبع سماوات', 'خمس سماوات', 'ست سماوات', 'ثماني سماوات'], correctIndex: 0 },
+        { id: 'q7', category: 'نشاط الأطفال', target: 'all', text: 'ما السورة التي تبدأ بـ ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ وتعدل ثلث القرآن؟', options: ['سورة الفلق', 'سورة الإخلاص', 'سورة الناس', 'سورة الكوثر'], correctIndex: 1 }
+      ];
+
+      const DEFAULT_WHEEL = ['مربع النور', 'أحكام التجويد', 'نشاط الأطفال', 'آيات وسور', 'كنز الحفظ', 'مفاجأة التلاوة'];
+
+      const PALETTES = {
+        category: {
+          'تجويد': { bg: '#ecfdf5', border: '#059669', tagBg: '#d1fae5', tagText: '#065f46' },
+          'علوم القرآن': { bg: '#f5f3ff', border: '#7c3aed', tagBg: '#ede9fe', tagText: '#4c1d95' },
+          'آيات وسور': { bg: '#fffbeb', border: '#d97706', tagBg: '#fef3c7', tagText: '#92400e' },
+          'نشاط الأطفال': { bg: '#eff6ff', border: '#2563eb', tagBg: '#dbeafe', tagText: '#1e40af' }
+        },
+        playful: [
+          { bg: '#ecfdf5', border: '#047857', tagBg: '#a7f3d0', tagText: '#064e3b' },
+          { bg: '#f5f3ff', border: '#6d28d9', tagBg: '#ddd6fe', tagText: '#4c1d95' },
+          { bg: '#fffbeb', border: '#b45309', tagBg: '#fde68a', tagText: '#78350f' },
+          { bg: '#fdf2f8', border: '#be185d', tagBg: '#fbcfe8', tagText: '#831843' }
+        ]
+      };
+
+      function getVal(k, fb) {
+        try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (_) { return fb; }
+      }
+      function setVal(k, v) {
+        try { localStorage.setItem(k, v); } catch (_) {}
+      }
+      function getPlayerCode() { return String(getVal(KEYS.playerCode, 'ABD2026')).toUpperCase(); }
+      function getAdminCode() { return String(getVal(KEYS.adminCode, 'ADMIN2026')).toUpperCase(); }
+      function isDoorOpen() { return getVal(KEYS.doorOpen, 'true') !== 'false'; }
+      function setDoorOpen(o) { setVal(KEYS.doorOpen, String(o)); syncDoorUI(); }
+
+      function loadList(k, fb) {
+        try { const p = JSON.parse(getVal(k, '')); return Array.isArray(p) && p.length ? p : [...fb]; } catch (_) { return [...fb]; }
+      }
+      function saveList(k, v) { setVal(k, JSON.stringify(v)); }
+
+      function loadResults() {
+        try { const p = JSON.parse(getVal(KEYS.results, '[]')); return Array.isArray(p) ? p : []; } catch (_) { return []; }
+      }
+      function saveResult(entry) {
+        const r = loadResults();
+        r.unshift(entry);
+        setVal(KEYS.results, JSON.stringify(r));
+      }
+
+      let soundEnabled = true;
+      let audioCtx = null;
+      let timerInterval = null;
+      let podiumTimer = null;
+
+      function playSoundPreset(type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (C) audioCtx = new C();
+          }
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'cheer' || type === 'fanfare' || type === 'correct' || type === 'applause') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.12);
+            osc.frequency.setValueAtTime(783.99, now + 0.24);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            osc.start(now); osc.stop(now + 0.47);
+          } else if (type === 'bell') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.27);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.27);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now); osc.stop(now + 0.14);
+          }
+        } catch (_) {}
+      }
+
+      function cheerKids() {
+        ['kid-1', 'kid-2', 'kid-3'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('kid-cheer');
+          void el.offsetWidth;
+          el.classList.add('kid-cheer');
+        });
+      }
+
+      function speakArabic(text) {
+        if (!soundEnabled || !text) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'ar-SA';
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      }
+
+      const state = {
+        questions: loadList(KEYS.questions, DEFAULT_QUESTIONS),
+        wheelSlices: loadList(KEYS.wheelSlices, DEFAULT_WHEEL),
+        customShape: { shapeType: 'square', count: 7, cols: 4, fillColor: '#065f46', borderColor: '#d97706', labelsText: '', points: 10 },
+        customOrder: [],
+        usedCustom: new Set(),
+        openedTiles: new Set(),
+        usedNumbers: new Set(),
+        wheelRot: 0,
+        selectedWheelQ: 0,
+        playerName: '',
+        playerPhoto: getVal(KEYS.playerPhoto, ''),
+        score: 0,
+        teamA: 0,
+        teamB: 0,
+        activeTeam: null,
+        customTimerSec: 45,
+        timeLeft: 45,
+        currentIndex: 0,
+        mIndex: 0,
+        mAnswered: false,
+        answered: false,
+        recorded: false,
+        adminAuth: false,
+        styleMode: 'category',
+        shapeMode: 'round'
+      };
+
+      function getItemStyle(item, idx) {
+        if (state.styleMode === 'playful') return PALETTES.playful[idx % PALETTES.playful.length];
+        if (state.styleMode === 'gradient') {
+          const r = idx / Math.max(1, state.questions.length);
+          if (r < 0.34) return { bg: '#ecfdf5', border: '#10b981', tagBg: '#d1fae5', tagText: '#065f46' };
+          if (r < 0.68) return { bg: '#fffbeb', border: '#f59e0b', tagBg: '#fef3c7', tagText: '#92400e' };
+          return { bg: '#f5f3ff', border: '#7c3aed', tagBg: '#ede9fe', tagText: '#4c1d95' };
+        }
+        return PALETTES.category[item.category] || { bg: '#fffdf9', border: '#92400e', tagBg: '#fef3c7', tagText: '#78350f' };
+      }
+
+      function getShapeClass() {
+        if (state.shapeMode === 'dashed') return 'shape-dashed';
+        if (state.shapeMode === 'double') return 'shape-double';
+        return 'shape-round';
+      }
+
+      function syncDoorUI() {
+        const open = isDoorOpen();
+        document.getElementById('door-status-text').textContent = open ? 'الباب مفتوح' : 'الباب مغلق';
+        document.getElementById('door-status-dot').className = open ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-rose-400';
+        document.getElementById('closed-banner').classList.toggle('hidden', open);
+        const btn = document.getElementById('toggle-door-btn');
+        if (btn) btn.textContent = open ? 'إغلاق باب المسابقة' : 'فتح باب المسابقة';
+      }
+
+      function applyPhotoUI(url) {
+        if (!url) return;
+        const pImg = document.getElementById('contestant-preview-photo');
+        const pPlc = document.getElementById('contestant-preview-placeholder');
+        const aImg = document.getElementById('active-player-photo');
+        const aAv = document.getElementById('active-player-fallback-avatar');
+        if (pImg && pPlc) { pImg.src = url; pImg.classList.remove('hidden'); pPlc.classList.add('hidden'); }
+        if (aImg && aAv) { aImg.src = url; aImg.classList.remove('hidden'); aAv.classList.add('hidden'); }
+      }
+
+      function awardPoints(pts) {
+        state.score += pts;
+        document.getElementById('score-value').textContent = state.score;
+        if (state.activeTeam === 'A') { state.teamA += pts; document.getElementById('team-a-score').textContent = state.teamA; }
+        else if (state.activeTeam === 'B') { state.teamB += pts; document.getElementById('team-b-score').textContent = state.teamB; }
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        state.timeLeft = Math.max(1, Number(state.customTimerSec) || 45);
+        document.getElementById('timer-value').textContent = `${state.timeLeft}s`;
+        timerInterval = setInterval(() => {
+          if (state.answered) return;
+          state.timeLeft -= 1;
+          document.getElementById('timer-value').textContent = `${Math.max(0, state.timeLeft)}s`;
+          if (state.timeLeft <= 0) {
+            clearInterval(timerInterval);
+            state.answered = true;
+            const q = state.questions[state.currentIndex % state.questions.length];
+            document.querySelectorAll('#options-list button').forEach((b) => (b.disabled = true));
+            const fb = document.getElementById('feedback-msg');
+            fb.classList.remove('hidden');
+            fb.className = 'text-sm font-extrabold rounded-2xl px-4 py-3 bg-amber-50 text-amber-900 border border-amber-200';
+            fb.textContent = `انتهى الوقت! الصواب: ${q.options[q.correctIndex]}`;
+            playSoundPreset('wrong');
+          }
+        }, 1000);
+      }
+
+      function renderQuestion() {
+        document.getElementById('q-count-tab').textContent = state.questions.length;
+        const idx = state.currentIndex % state.questions.length;
+        const q = state.questions[idx];
+        const st = getItemStyle(q, idx);
+        const card = document.getElementById('question-card');
+        card.className = `${getShapeClass()} p-6 space-y-5`;
+        card.style.backgroundColor = st.bg;
+        card.style.borderColor = st.border;
+
+        state.answered = false;
+        startTimer();
+        document.getElementById('question-counter').textContent = `السؤال ${idx + 1} من ${state.questions.length}`;
+        const catEl = document.getElementById('question-category');
+        catEl.textContent = q.category || 'مسابقة';
+        catEl.style.backgroundColor = st.tagBg;
+        catEl.style.color = st.tagText;
+
+        document.getElementById('question-text').textContent = q.text;
+        const fb = document.getElementById('feedback-msg');
+        fb.classList.add('hidden');
+        const list = document.getElementById('options-list');
+        list.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-right px-4 py-3.5 rounded-2xl border border-amber-800/25 bg-white hover:border-emerald-700 font-bold text-slate-800 cursor-pointer';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (state.answered) return;
+            state.answered = true;
+            if (timerInterval) clearInterval(timerInterval);
+            document.querySelectorAll('#options-list button').forEach((b) => (b.disabled = true));
+            fb.classList.remove('hidden');
+            if (i === q.correctIndex) {
+              playSoundPreset('cheer');
+              cheerKids();
+              awardPoints(100);
+              btn.classList.add('bg-emerald-100', 'border-emerald-700');
+              fb.className = 'celebration-pop text-sm font-extrabold rounded-2xl px-4 py-3 bg-emerald-50 text-emerald-900 border border-emerald-300';
+              fb.textContent = '✨👏 أحسنت! إجابة صحيحة (+100 نقطة)';
+            } else {
+              playSoundPreset('wrong');
+              btn.classList.add('bg-rose-100', 'border-rose-500');
+              fb.className = 'celebration-pop text-sm font-extrabold rounded-2xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
+              fb.textContent = `إجابة غير صحيحة. الصواب: ${q.options[q.correctIndex]}`;
+            }
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderMillion() {
+        const pool = state.questions.filter((q) => q.target === 'million' || q.target === 'all');
+        const src = pool.length ? pool : state.questions;
+        const ladder = Array.from({ length: Math.max(1, src.length) }, (_, i) => (i + 1) * 100);
+        const pos = state.mIndex % src.length;
+        const q = src[pos];
+        const st = getItemStyle(q, pos);
+
+        const card = document.getElementById('million-card');
+        card.className = `lg:col-span-2 ${getShapeClass()} p-6 space-y-4`;
+        card.style.backgroundColor = st.bg;
+        card.style.borderColor = st.border;
+
+        const tag = document.getElementById('m-cat-tag');
+        tag.textContent = `${q.category} • ${q.target}`;
+        tag.style.backgroundColor = st.tagBg;
+        tag.style.color = st.tagText;
+
+        document.getElementById('m-progress-tag').textContent = `الخطوة ${pos + 1} من ${src.length}`;
+        document.getElementById('m-question-txt').textContent = q.text;
+        const fb = document.getElementById('m-feedback');
+        fb.classList.add('hidden');
+        state.mAnswered = false;
+
+        const grid = document.getElementById('m-options-grid');
+        grid.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-right px-4 py-3 rounded-2xl bg-white border border-slate-300 hover:border-emerald-700 font-bold text-sm cursor-pointer';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (state.mAnswered) return;
+            state.mAnswered = true;
+            fb.classList.remove('hidden');
+            if (i === q.correctIndex) {
+              const prize = ladder[pos] || 100;
+              awardPoints(prize);
+              playSoundPreset('fanfare');
+              cheerKids();
+              btn.classList.add('bg-emerald-100', 'border-emerald-700');
+              fb.className = 'text-sm font-extrabold rounded-2xl px-4 py-3 bg-emerald-100 text-emerald-950';
+              fb.textContent = `أحسنت! ربحت ${prize} نقطة.`;
+            } else {
+              playSoundPreset('wrong');
+              btn.classList.add('bg-rose-100', 'border-rose-600');
+              fb.className = 'text-sm font-extrabold rounded-2xl px-4 py-3 bg-rose-100 text-rose-900';
+              fb.textContent = `الصحيح: ${q.options[q.correctIndex]}`;
+            }
+          });
+          grid.appendChild(btn);
+        });
+
+        const ladderBox = document.getElementById('prize-ladder-box');
+        ladderBox.innerHTML = '';
+        [...ladder].reverse().forEach((val, rev) => {
+          const real = ladder.length - 1 - rev;
+          const active = real === pos;
+          const row = document.createElement('div');
+          row.className = active ? 'px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 flex justify-between' : 'px-3 py-1.5 rounded-xl bg-white/80 text-slate-700 flex justify-between';
+          row.innerHTML = `<span>#${real + 1}</span><span>${val} نقطة</span>`;
+          ladderBox.appendChild(row);
+        });
+      }
+
+      function renderTiles() {
+        const g = document.getElementById('tiles-grid');
+        g.innerHTML = '';
+        state.questions.slice(0, 24).forEach((q, idx) => {
+          const opened = state.openedTiles.has(idx);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = opened
+            ? 'p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 font-extrabold text-xs cursor-pointer'
+            : 'p-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-emerald-950 to-amber-900 text-white font-black text-sm cursor-pointer';
+          b.textContent = opened ? `✓ مربع ${idx + 1}` : `✦ ${idx + 1} (${q.category})`;
+          b.addEventListener('click', () => {
+            state.openedTiles.add(idx);
+            state.currentIndex = idx;
+            setMode('classic');
+            renderTiles();
+          });
+          g.appendChild(b);
+        });
+      }
+
+      function parseCustomNumbersList() {
+        const raw = document.getElementById('custom-numbers-input').value.trim();
+        if (!raw) return [1, 2, 3, 4, 5];
+        if (/^\d+$/.test(raw)) {
+          const n = Math.max(1, Math.min(100, Number(raw)));
+          return Array.from({ length: n }, (_, i) => i + 1);
+        }
+        const parts = raw.split(/[،,\s]+/).map((s) => s.trim()).filter(Boolean);
+        return parts.length ? parts : [1, 2, 3, 4, 5];
+      }
+
+      function renderFreeNumbers() {
+        const g = document.getElementById('free-numbers-grid');
+        g.innerHTML = '';
+        parseCustomNumbersList().forEach((lbl, idx) => {
+          const used = state.usedNumbers.has(String(lbl));
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = used
+            ? 'p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 font-black text-lg cursor-pointer'
+            : 'p-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-b from-amber-800 to-emerald-950 text-amber-300 font-black text-xl cursor-pointer shadow';
+          b.textContent = used ? `${lbl} ✓` : `${lbl}`;
+          b.addEventListener('click', () => {
+            state.usedNumbers.add(String(lbl));
+            state.currentIndex = idx % state.questions.length;
+            playSoundPreset('bell');
+            cheerKids();
+            setMode('classic');
+            renderFreeNumbers();
+          });
+          g.appendChild(b);
+        });
+      }
+
+      function renderWheel() {
+        const slices = state.wheelSlices.length ? state.wheelSlices : DEFAULT_WHEEL;
+        const step = 360 / slices.length;
+        const colors = ['#065f46', '#92400e', '#0f766e', '#b45309', '#6d28d9', '#78350f'];
+        const stops = slices.map((_, i) => `${colors[i % colors.length]} ${(i * step).toFixed(1)}deg ${((i + 1) * step).toFixed(1)}deg`);
+        document.getElementById('wheel-disc').style.background = `conic-gradient(${stops.join(', ')})`;
+      }
+
+      function rebuildCustomShape() {
+        const cfg = state.customShape;
+        const count = Math.max(1, Math.min(30, Number(cfg.count) || 7));
+        const customLbls = String(cfg.labelsText || '').split(/[،,]/).map((s) => s.trim()).filter(Boolean);
+        state.customOrder = Array.from({ length: count }, (_, i) => ({ id: i, label: customLbls[i] || `${i + 1}` }));
+      }
+
+      function renderCustomShape() {
+        const wrap = document.getElementById('custom-shape-canvas');
+        if (!state.customOrder.length) rebuildCustomShape();
+        const cfg = state.customShape;
+        wrap.innerHTML = '';
+        wrap.style.display = 'grid';
+        wrap.style.gridTemplateColumns = `repeat(${Math.max(1, Math.min(7, Number(cfg.cols) || 4))}, minmax(0, 1fr))`;
+        wrap.style.gap = '12px';
+
+        state.customOrder.forEach((item) => {
+          const used = state.usedCustom.has(item.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'rounded-2xl min-h-[72px]';
+          if (cfg.shapeType === 'pill') cls = 'rounded-full min-h-[54px] px-4';
+          if (cfg.shapeType === 'circle') cls = 'rounded-full aspect-square max-w-[105px] w-full mx-auto';
+          if (cfg.shapeType === 'diamond') cls = 'rounded-2xl min-h-[72px] rotate-1';
+          btn.className = `${cls} text-white font-black text-sm flex items-center justify-center p-3 cursor-pointer`;
+          btn.style.backgroundColor = used ? '#334155' : cfg.fillColor;
+          btn.style.border = `3px solid ${cfg.borderColor}`;
+          btn.textContent = used ? `${item.label} ✓` : item.label;
+          btn.addEventListener('click', () => {
+            if (!state.usedCustom.has(item.id)) {
+              state.usedCustom.add(item.id);
+              awardPoints(Number(cfg.points) || 0);
+              playSoundPreset('bell');
+            }
+            renderCustomShape();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function initBoard() {
+        const canvas = document.getElementById('whiteboard-canvas');
+        const spot = document.getElementById('spotlight-dot');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const undo = [], redo = [];
+        let drawing = false, tool = 'pen', color = '#065f46', start = { x: 0, y: 0 }, snap = null;
+
+        function snapSave() {
+          try { undo.push(ctx.getImageData(0, 0, canvas.width, canvas.height)); redo.length = 0; } catch (_) {}
+        }
+        function pos(e) {
+          const r = canvas.getBoundingClientRect();
+          const cx = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+          return { x: ((cx - r.left) / (r.width || 1)) * canvas.width, y: ((cy - r.top) / (r.height || 1)) * canvas.height };
+        }
+        function moveSpot(e) {
+          if (tool !== 'spotlight') { spot.style.display = 'none'; return; }
+          const r = canvas.getBoundingClientRect();
+          const cx = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+          spot.style.display = 'block';
+          spot.style.left = `${cx - r.left}px`;
+          spot.style.top = `${cy - r.top}px`;
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+          start = pos(e); moveSpot(e);
+          if (tool === 'spotlight') return;
+          snapSave(); drawing = true;
+          try { snap = ctx.getImageData(0, 0, canvas.width, canvas.height); } catch (_) {}
+          ctx.beginPath(); ctx.moveTo(start.x, start.y);
+        });
+        canvas.addEventListener('mousemove', (e) => {
+          moveSpot(e);
+          if (!drawing) return;
+          e.preventDefault();
+          const p = pos(e);
+          if ((tool === 'rect' || tool === 'circle') && snap) {
+            ctx.putImageData(snap, 0, 0);
+            ctx.strokeStyle = color; ctx.lineWidth = 3.5;
+            if (tool === 'rect') ctx.strokeRect(start.x, start.y, p.x - start.x, p.y - start.y);
+            else {
+              const rx = Math.abs(p.x - start.x) / 2, ry = Math.abs(p.y - start.y) / 2;
+              ctx.beginPath(); ctx.ellipse(Math.min(start.x, p.x) + rx, Math.min(start.y, p.y) + ry, Math.max(2, rx), Math.max(2, ry), 0, 0, Math.PI * 2); ctx.stroke();
+            }
+            return;
+          }
+          ctx.lineTo(p.x, p.y);
+          if (tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 22; }
+          else if (tool === 'marker') { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)'; ctx.lineWidth = 18; }
+          else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.lineWidth = 3.5; }
+          ctx.lineCap = 'round'; ctx.stroke();
+          ctx.globalCompositeOperation = 'source-over';
+        });
+        window.addEventListener('mouseup', () => { drawing = false; snap = null; });
+        canvas.addEventListener('touchstart', (e) => { start = pos(e); moveSpot(e); if (tool !== 'spotlight') { snapSave(); drawing = true; try { snap = ctx.getImageData(0, 0, canvas.width, canvas.height); } catch (_) {} ctx.beginPath(); ctx.moveTo(start.x, start.y); } }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => { moveSpot(e); if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.strokeStyle = tool === 'marker' ? 'rgba(245,158,11,0.35)' : color; ctx.lineWidth = tool === 'eraser' ? 22 : tool === 'marker' ? 18 : 3.5; ctx.stroke(); }, { passive: false });
+        window.addEventListener('touchend', () => { drawing = false; });
+
+        document.querySelectorAll('.board-tool-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            tool = b.getAttribute('data-tool') || 'pen';
+            if (b.getAttribute('data-pen')) color = b.getAttribute('data-pen');
+            if (tool !== 'spotlight') spot.style.display = 'none';
+          });
+        });
+        document.getElementById('add-board-text-btn').addEventListener('click', () => {
+          const inp = document.getElementById('board-text-input');
+          if (!inp.value.trim()) return;
+          snapSave(); ctx.font = 'bold 24px Cairo, sans-serif'; ctx.fillStyle = color; ctx.fillText(inp.value.trim(), 50, 70); inp.value = '';
+        });
+        document.getElementById('undo-board-btn').addEventListener('click', () => {
+          if (!undo.length) return;
+          redo.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+          ctx.putImageData(undo.pop(), 0, 0);
+        });
+        document.getElementById('redo-board-btn').addEventListener('click', () => {
+          if (!redo.length) return;
+          undo.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+          ctx.putImageData(redo.pop(), 0, 0);
+        });
+        document.getElementById('clear-board-btn').addEventListener('click', () => { snapSave(); ctx.clearRect(0, 0, canvas.width, canvas.height); });
+      }
+
+      function renderPodium() {
+        const list = [...loadResults()];
+        if (state.playerName) list.push({ name: `${state.playerName} (الحالية)`, photo: state.playerPhoto, score: state.score });
+        list.sort((a, b) => b.score - a.score);
+        const box = document.getElementById('podium-leaderboard');
+        box.innerHTML = '';
+        list.forEach((p, i) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white/95 border border-amber-800/20 rounded-2xl p-4 flex items-center gap-3';
+          card.innerHTML = `
+            <div class="w-12 h-12 rounded-full bg-emerald-900 text-amber-300 flex items-center justify-center font-black">${i + 1}</div>
+            <div><p class="font-black text-slate-900">${p.name}</p><p class="text-xs font-bold text-emerald-800">${p.score} نقطة</p></div>
+          `;
+          box.appendChild(card);
+        });
+      }
+
+      function setMode(mode) {
+        document.querySelectorAll('.mode-tab-btn').forEach((b) => {
+          b.className = b.getAttribute('data-mode') === mode
+            ? 'mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-900 text-white cursor-pointer'
+            : 'mode-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 cursor-pointer';
+        });
+        document.getElementById('custom-shape-builder').classList.toggle('hidden', mode !== 'builder');
+        document.getElementById('tiles-board').classList.toggle('hidden', mode !== 'tiles');
+        document.getElementById('numbers-board').classList.toggle('hidden', mode !== 'numbers');
+        document.getElementById('million-panel').classList.toggle('hidden', mode !== 'million');
+        document.getElementById('wheel-board').classList.toggle('hidden', mode !== 'wheel');
+        document.getElementById('whiteboard-section').classList.toggle('hidden', mode !== 'board');
+        document.getElementById('podium-section').classList.toggle('hidden', mode !== 'podium');
+        document.getElementById('question-card').classList.toggle('hidden', mode !== 'classic');
+
+        if (mode === 'classic') renderQuestion();
+        if (mode === 'tiles') renderTiles();
+        if (mode === 'numbers') renderFreeNumbers();
+        if (mode === 'million') renderMillion();
+        if (mode === 'wheel') renderWheel();
+        if (mode === 'builder') renderCustomShape();
+        if (mode === 'podium') renderPodium();
+      }
+
+      function renderAdmin() {
+        document.getElementById('admin-q-count').textContent = state.questions.length;
+        const wBox = document.getElementById('admin-wheel-slices');
+        wBox.innerHTML = '';
+        state.wheelSlices.forEach((s, i) => {
+          const sp = document.createElement('span');
+          sp.className = 'px-3 py-1 rounded-full text-xs font-bold bg-white border border-amber-400 cursor-pointer';
+          sp.textContent = `${s} ×`;
+          sp.addEventListener('click', () => {
+            if (state.wheelSlices.length <= 2) return;
+            state.wheelSlices.splice(i, 1); saveList(KEYS.wheelSlices, state.wheelSlices); renderAdmin(); renderWheel();
+          });
+          wBox.appendChild(sp);
+        });
+
+        const qBox = document.getElementById('admin-questions-list');
+        qBox.innerHTML = '';
+        state.questions.slice(0, 40).forEach((q, i) => {
+          const d = document.createElement('div');
+          d.className = 'flex items-center justify-between bg-white border border-amber-800/20 rounded-xl px-3 py-2 text-xs';
+          d.innerHTML = `<span><strong>${i + 1}.</strong> ${q.text} (${q.category} • ${q.target})</span>`;
+          qBox.appendChild(d);
+        });
+
+        const rBox = document.getElementById('results-list');
+        const res = loadResults();
+        rBox.innerHTML = res.length ? res.map((r) => `<div class="flex justify-between bg-white border rounded-xl px-3 py-2"><span>${r.name}</span><strong>${r.score} نقطة</strong></div>`).join('') : '<p class="text-xs text-slate-500">لا توجد نتائج بعد.</p>';
+      }
+
+      // ربط الأحداث
+      document.getElementById('custom-timer-input').addEventListener('change', (e) => {
+        state.customTimerSec = Math.max(1, Number(e.target.value) || 45);
+        if (!document.getElementById('question-card').classList.contains('hidden')) startTimer();
+      });
+
+      document.getElementById('template-select').addEventListener('change', (e) => {
+        document.body.classList.remove('theme-wood', 'theme-emerald', 'theme-smartboard');
+        document.body.classList.add(`theme-${e.target.value}`);
+      });
+      document.getElementById('primary-color-picker').addEventListener('input', (e) => document.documentElement.style.setProperty('--primary-color', e.target.value));
+      document.getElementById('accent-color-picker').addEventListener('input', (e) => document.documentElement.style.setProperty('--accent-color', e.target.value));
+      document.getElementById('auto-style-mode').addEventListener('change', (e) => { state.styleMode = e.target.value; renderQuestion(); renderMillion(); });
+      document.getElementById('card-shape-mode').addEventListener('change', (e) => { state.shapeMode = e.target.value; renderQuestion(); renderMillion(); });
+      document.getElementById('font-style-select').addEventListener('change', (e) => document.documentElement.style.setProperty('--active-font', e.target.value));
+
+      document.getElementById('share-site-btn').addEventListener('click', () => {
+        const bar = document.getElementById('share-bar');
+        const box = document.getElementById('share-link-box');
+        const toast = document.getElementById('share-toast');
+        bar.classList.remove('hidden');
+        box.value = `${SHARE_URL} | كود الدخول: ${getPlayerCode()}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(() => { toast.textContent = 'تم النسخ ✅'; }).catch(() => {});
+      });
+
+      document.getElementById('sound-toggle-btn').addEventListener('click', (e) => {
+        soundEnabled = !soundEnabled;
+        e.target.textContent = soundEnabled ? '🔊 الصوت مفعل' : '🔇 الصوت مكتوم';
+      });
+
+      document.querySelectorAll('.sound-preset-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          playSoundPreset(b.getAttribute('data-sound-preset'));
+          cheerKids();
+        });
+      });
+
+      document.getElementById('speak-current-btn').addEventListener('click', () => {
+        const q = state.questions[state.currentIndex % state.questions.length];
+        if (q) speakArabic(q.text);
+      });
+
+      document.getElementById('contestant-photo-input').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.playerPhoto = String(r.result || ''); setVal(KEYS.playerPhoto, state.playerPhoto); applyPhotoUI(state.playerPhoto); };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('enter-btn').addEventListener('click', () => {
+        const name = document.getElementById('player-name').value.trim();
+        const code = document.getElementById('access-code').value.trim().toUpperCase();
+        const err = document.getElementById('auth-error');
+        if (!isDoorOpen()) { err.textContent = 'باب المسابقة مغلق حالياً.'; err.classList.remove('hidden'); return; }
+        if (!name) { err.textContent = 'أدخل اسم المتسابق أولاً.'; err.classList.remove('hidden'); return; }
+        if (code !== getPlayerCode()) { err.textContent = 'كود الدخول غير صحيح.'; err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        state.playerName = name; state.score = 0; state.teamA = 0; state.teamB = 0; state.currentIndex = 0; state.mIndex = 0;
+        document.getElementById('active-player-label').textContent = name;
+        document.getElementById('score-value').textContent = '0';
+        document.getElementById('team-a-score').textContent = '0';
+        document.getElementById('team-b-score').textContent = '0';
+        applyPhotoUI(state.playerPhoto);
+        document.getElementById('auth-card').classList.add('hidden');
+        document.getElementById('contest-area').classList.remove('hidden');
+        cheerKids();
+        setMode('classic');
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        if (timerInterval) clearInterval(timerInterval);
+        if (podiumTimer) clearInterval(podiumTimer);
+        if (state.playerName) saveResult({ name: state.playerName, photo: state.playerPhoto, score: state.score });
+        document.getElementById('contest-area').classList.add('hidden');
+        document.getElementById('auth-card').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.mode-tab-btn').forEach((b) => b.addEventListener('click', () => { playSoundPreset('click'); setMode(b.getAttribute('data-mode')); }));
+      document.getElementById('team-a-btn').addEventListener('click', () => { state.activeTeam = state.activeTeam === 'A' ? null : 'A'; });
+      document.getElementById('team-b-btn').addEventListener('click', () => { state.activeTeam = state.activeTeam === 'B' ? null : 'B'; });
+
+      document.getElementById('next-btn').addEventListener('click', () => { state.currentIndex += 1; renderQuestion(); });
+      document.getElementById('m-next-btn').addEventListener('click', () => { state.mIndex += 1; renderMillion(); });
+      document.getElementById('reset-tiles-btn').addEventListener('click', () => { state.openedTiles.clear(); renderTiles(); });
+      document.getElementById('build-custom-numbers-btn').addEventListener('click', () => { state.usedNumbers.clear(); renderFreeNumbers(); });
+
+      document.getElementById('spin-wheel-btn').addEventListener('click', () => {
+        const slices = state.wheelSlices.length ? state.wheelSlices : DEFAULT_WHEEL;
+        const idx = Math.floor(Math.random() * slices.length);
+        state.wheelRot += 1440 + Math.floor(Math.random() * 270);
+        document.getElementById('wheel-disc').style.transform = `rotate(${state.wheelRot}deg)`;
+        playSoundPreset('bell');
+        setTimeout(() => {
+          state.selectedWheelQ = idx % state.questions.length;
+          const b = document.getElementById('wheel-result-banner');
+          b.textContent = `🎯 وقفت العجلة على: "${slices[idx]}"`;
+          b.classList.remove('hidden');
+          document.getElementById('open-wheel-question-btn').classList.remove('hidden');
+          playSoundPreset('cheer');
+          cheerKids();
+        }, 3550);
+      });
+
+      document.getElementById('open-wheel-question-btn').addEventListener('click', () => {
+        state.currentIndex = state.selectedWheelQ;
+        setMode('classic');
+      });
+
+      document.getElementById('build-custom-shape-btn').addEventListener('click', () => {
+        state.customShape = {
+          shapeType: document.getElementById('builder-shape-type').value,
+          count: Number(document.getElementById('builder-item-count').value) || 7,
+          cols: Number(document.getElementById('builder-cols-count').value) || 4,
+          fillColor: document.getElementById('builder-fill-color').value,
+          borderColor: document.getElementById('builder-border-color').value,
+          labelsText: document.getElementById('builder-labels-input').value,
+          points: Number(document.getElementById('builder-points-per-click').value) || 0
+        };
+        state.usedCustom.clear(); rebuildCustomShape(); renderCustomShape();
+      });
+      document.getElementById('shuffle-custom-shape-btn').addEventListener('click', () => {
+        for (let i = state.customOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.customOrder[i], state.customOrder[j]] = [state.customOrder[j], state.customOrder[i]];
+        }
+        renderCustomShape();
+      });
+      document.getElementById('reset-custom-shape-btn').addEventListener('click', () => { state.usedCustom.clear(); renderCustomShape(); });
+
+      document.getElementById('start-sequence-btn').addEventListener('click', () => {
+        if (podiumTimer) clearInterval(podiumTimer);
+        const list = [...loadResults()];
+        if (state.playerName) list.push({ name: state.playerName, photo: state.playerPhoto, score: state.score });
+        list.sort((a, b) => b.score - a.score);
+        if (!list.length) return;
+        const sec = Math.max(1, Math.min(30, Number(document.getElementById('podium-step-seconds').value) || 3));
+        let idx = list.length - 1;
+        const show = () => {
+          const p = list[idx];
+          if (!p) return;
+          document.getElementById('spotlight-rank-label').textContent = `المركز ${idx + 1}`;
+          document.getElementById('spotlight-winner-name').textContent = p.name;
+          document.getElementById('spotlight-winner-score').textContent = `${p.score} نقطة`;
+          playSoundPreset('applause');
+          cheerKids();
+        };
+        show();
+        podiumTimer = setInterval(() => { idx -= 1; if (idx < 0) { clearInterval(podiumTimer); return; } show(); }, sec * 1000);
+      });
+      document.getElementById('stop-sequence-btn').addEventListener('click', () => { if (podiumTimer) clearInterval(podiumTimer); });
+
+      // الإدارة والبنك
+      document.getElementById('open-admin-modal-btn').addEventListener('click', () => {
+        document.getElementById('admin-panel').classList.remove('hidden');
+        if (state.adminAuth) renderAdmin();
+      });
+      document.getElementById('close-admin-btn').addEventListener('click', () => document.getElementById('admin-panel').classList.add('hidden'));
+      document.getElementById('admin-login-btn').addEventListener('click', () => {
+        const v = document.getElementById('admin-code-input').value.trim().toUpperCase();
+        const err = document.getElementById('admin-error');
+        if (v !== getAdminCode()) { err.textContent = 'كود المسؤول غير صحيح.'; err.classList.remove('hidden'); return; }
+        err.classList.add('hidden'); state.adminAuth = true;
+        document.getElementById('new-admin-code-input').value = getAdminCode();
+        document.getElementById('new-contestant-code-input').value = getPlayerCode();
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        renderAdmin();
+      });
+
+      document.getElementById('save-codes-btn').addEventListener('click', () => {
+        const a = document.getElementById('new-admin-code-input').value.trim().toUpperCase();
+        const p = document.getElementById('new-contestant-code-input').value.trim().toUpperCase();
+        if (a && p) { setVal(KEYS.adminCode, a); setVal(KEYS.playerCode, p); document.getElementById('codes-updated-msg').textContent = 'تم حفظ الأكواد ✅'; }
+      });
+
+      document.getElementById('toggle-door-btn').addEventListener('click', () => { if (state.adminAuth) setDoorOpen(!isDoorOpen()); });
+
+      document.getElementById('add-wheel-slice-btn').addEventListener('click', () => {
+        const inp = document.getElementById('new-wheel-slice');
+        if (inp.value.trim()) { state.wheelSlices.push(inp.value.trim()); saveList(KEYS.wheelSlices, state.wheelSlices); inp.value = ''; renderAdmin(); renderWheel(); }
+      });
+
+      document.getElementById('generalize-all-btn').addEventListener('click', () => {
+        state.questions = state.questions.map((q) => ({ ...q, target: 'all' }));
+        saveList(KEYS.questions, state.questions);
+        document.getElementById('admin-action-msg').textContent = 'تم تعميم كل الأسئلة على كل الألعاب ✅';
+        renderAdmin();
+      });
+
+      document.getElementById('split-50-50-btn').addEventListener('click', () => {
+        const h = Math.ceil(state.questions.length / 2);
+        state.questions = state.questions.map((q, i) => ({ ...q, target: i < h ? 'million' : 'wheel' }));
+        saveList(KEYS.questions, state.questions);
+        document.getElementById('admin-action-msg').textContent = `تم التوزيع (${h} للسلم و ${state.questions.length - h} للعجلة) ✅`;
+        renderAdmin();
+      });
+
+      document.getElementById('gen-custom-count-btn').addEventListener('click', () => {
+        const count = Math.max(1, Math.min(500, Number(document.getElementById('smart-gen-count').value) || 30));
+        const cats = ['تجويد', 'علوم القرآن', 'آيات وسور', 'نشاط الأطفال'];
+        state.questions = Array.from({ length: count }, (_, i) => ({
+          id: 'smart_' + Date.now() + '_' + i,
+          category: cats[i % cats.length],
+          target: 'all',
+          text: `سؤال (${i + 1}) في ${cats[i % cats.length]}: اختر الإجابة الصحيحة؟`,
+          options: [`إجابة صحيحة (${i + 1})`, 'خيار 1', 'خيار 2', 'خيار 3'],
+          correctIndex: 0
+        }));
+        saveList(KEYS.questions, state.questions);
+        document.getElementById('q-count-tab').textContent = state.questions.length;
+        document.getElementById('admin-action-msg').textContent = `تم توليد ${count} سؤال بالذكاء التلقائي ✅`;
+        renderAdmin();
+      });
+
+      document.getElementById('generate-from-text-btn').addEventListener('click', () => {
+        const txt = document.getElementById('lesson-text-input').value;
+        const parts = txt.split(/[\n.؟!]+/).map((s) => s.trim()).filter((s) => s.length >= 5);
+        if (!parts.length) return;
+        parts.forEach((p, i) => {
+          state.questions.unshift({ id: 'txt_' + Date.now() + '_' + i, category: 'نشاط الأطفال', target: 'all', text: `من النص: ماذا يعبّر عن (${p})؟`, options: [p, 'خيار آخر', 'غير مذكور', 'احتمال آخر'], correctIndex: 0 });
+        });
+        saveList(KEYS.questions, state.questions);
+        document.getElementById('q-count-tab').textContent = state.questions.length;
+        document.getElementById('admin-action-msg').textContent = `تم توليد ${parts.length} سؤال من النص ✅`;
+        renderAdmin();
+      });
+
+      document.getElementById('import-bulk-btn').addEventListener('click', () => {
+        const lines = document.getElementById('bulk-lines-input').value.split('\n').map((l) => l.trim()).filter(Boolean);
+        let added = 0;
+        lines.forEach((l, i) => {
+          const p = l.split('|').map((x) => x.trim());
+          if (p.length >= 3) {
+            const opts = [p[1], p[2], p[3] || 'خيار 3', p[4] || 'خيار 4'].filter(Boolean);
+            state.questions.push({
+              id: 'imp_' + Date.now() + '_' + i,
+              text: p[0],
+              options: opts,
+              correctIndex: Math.max(0, Math.min(opts.length - 1, Number(p[5]) || 0)),
+              category: p[6] || 'تجويد',
+              target: ['all', 'wheel', 'million'].includes(p[7]) ? p[7] : 'all'
+            });
+            added += 1;
+          }
+        });
+        if (added > 0) {
+          saveList(KEYS.questions, state.questions);
+          document.getElementById('q-count-tab').textContent = state.questions.length;
+          document.getElementById('admin-action-msg').textContent = `تم استيراد ${added} سؤال ✅`;
+          renderAdmin();
+        }
+      });
+
+      document.getElementById('reset-default-q-btn').addEventListener('click', () => {
+        state.questions = [...DEFAULT_QUESTIONS];
+        saveList(KEYS.questions, state.questions);
+        document.getElementById('q-count-tab').textContent = state.questions.length;
+        renderAdmin();
+      });
+
+      document.getElementById('clear-results-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(KEYS.results); } catch (_) {}
+        renderAdmin();
+      });
+
+      syncDoorUI();
+      applyPhotoUI(state.playerPhoto);
+      rebuildCustomShape();
+      renderWheel();
+      initBoard();
+      document.getElementById('q-count-tab').textContent = state.questions.length;
+    })();
+  </script>
+</body>
+</html>
